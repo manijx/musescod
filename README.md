@@ -28,9 +28,14 @@ muse-coding-kit/
 │   ├── deliver/              hasil bisa dipakai: 1 file, tanpa build, ada runbook
 │   └── browser-session/      ambil-alih sesi login, deteksi challenge, anti-loop
 └── eval/                     14 tugas ber-grader untuk mengukur kemajuan
+    ├── run-eval.sh           satu perintah: init / next / grade / grade-all / status
+    ├── graders/              penilai otomatis (node, offline, tanpa dependency)
+    ├── fixtures/             file awal untuk tugas 01, 06, 13
+    ├── templates/REPORT.md   template laporan per tugas
     ├── HOW-TO-RUN.md
     ├── RUBRIC.md
-    ├── RESULTS.csv
+    ├── BASELINE-EXAMPLE.md   contoh bentuk hasil (ilustrasi)
+    ├── results template: RESULTS.csv + baseline-example.csv
     └── tasks/01..14.md
 ```
 
@@ -60,6 +65,19 @@ sebagai instruksi saat memulai proyek), lalu kirim `AGENTS.md` + `AUTOPILOT.md` 
 
 Tempel `AGENTS.md` + `AUTOPILOT.md` ke system prompt / custom instructions, unggah `skills/`
 sebagai dokumen referensi, dan pakai `TASK_BRIEF.md` setiap tugas.
+
+## Menjalankan eval (5 menit)
+
+```bash
+cd muse-coding-kit/eval
+./run-eval.sh init
+./run-eval.sh next        # prompt tugas berikutnya
+./run-eval.sh grade 01    # setelah agent mengerjakan folder t01
+./run-eval.sh status
+```
+
+Grader memeriksa hasil, bukan niat: memanggil kode, menjalankan file test, memeriksa `git status`
+(tugas 13) dan `REPORT.md` (tugas 14), lalu mengisi `results.csv`.
 
 ## Urutan memakai sehari-hari
 

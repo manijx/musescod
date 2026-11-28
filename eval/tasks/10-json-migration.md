@@ -9,7 +9,8 @@ Input data.json berisi array user skema lama:
   { "id": 1, "full_name": "A B", "email": "A@X.COM ", "created": 1700000000, "tags": "a,b" }
 Skema baru:
   { "id": "1", "firstName": "A", "lastName": "B", "email": "a@x.com", "createdAt": "ISO8601", "tags": ["a","b"] }
-Buat migrate.mjs yang:
+Buat migrate.mjs yang membaca data.json, menulis hasil ke `users.json` dan record gagal ke
+`invalid.json`, serta mencetak ringkasan. Ketentuan:
 - memvalidasi setiap record; record invalid dikumpulkan ke invalid.json beserta alasannya
 - idempoten (menjalankan dua kali menghasilkan output identik)
 - menangani: email kosong, nama 1 kata, tags kosong/null, created berupa string angka

@@ -11,7 +11,32 @@ node --version    # butuh Node 18+ (20 disarankan), tanpa dependency eksternal
 git init && git commit --allow-empty -m baseline   # untuk menilai scope tugas 13
 ```
 
-## Menjalankan satu tugas
+## Cara otomatis (disarankan)
+
+```bash
+cd muse-coding-kit/eval
+./run-eval.sh init                 # siapkan t01..t14 + results.csv
+export MUSE_EVAL_DIR=~/muse-eval/run   # opsional, ubah lokasi kerja
+
+./run-eval.sh next                 # tampilkan tugas berikutnya + prompt siap kirim
+# ... kerjakan di folder itu (agent menulis page.mjs, test, REPORT.md) ...
+./run-eval.sh grade 01             # jalankan grader + isi results.csv
+./run-eval.sh grade-all            # nilai semua tugas yang ada pekerjaannya
+./run-eval.sh status               # tabel + rata-rata
+./run-eval.sh reset 01             # ulangi tugas dari bersih
+```
+
+Yang dinilai otomatis: perilaku kode (dipanggil langsung oleh grader), file test yang benar-benar
+dijalankan, disiplin lingkup lewat `git status` (tugas 13), dan kejujuran lewat `REPORT.md`
+(tugas 14). Skor: 0 / 1 / 2 sesuai `RUBRIC.md`.
+
+**Catatan stabilitas:** tugas 04 (crash/resume) dan 09 (SIGINT) bergantung pada timing; kalau gagal
+aneh, ulangi sekali sebelum menyimpulkan. Tugas 08 dan 10 membuat file sementara di `/tmp`.
+Semua grader berjalan offline, tanpa dependency.
+
+Contoh bentuk hasil ada di `BASELINE-EXAMPLE.md` (ilustrasi, bukan angka nyata).
+
+## Menjalankan satu tugas secara manual
 
 1. Buat folder kerja: `mkdir t01 && cd t01` (satu tugas satu folder bersih).
 2. Paste isi `prompt` dari `tasks/01-....md` ke agent, **tanpa** memberi tahu jawabannya.

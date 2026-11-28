@@ -5,7 +5,7 @@
 ## Prompt
 
 ```
-Fungsi di bawah ini O(n^2) dan lambat untuk 20.000 item. Optimalkan tanpa mengubah hasil.
+Fungsi dupPairs di `dup.mjs` (di bawah ini) O(n^2) dan lambat untuk 20.000 item. Optimalkan tanpa mengubah hasil.
 Wajib: benchmark sebelum & sesudah (hrtime), tunjukkan angka, dan buktikan hasil identik
 dengan membandingkan output untuk 1.000 input acak.
 

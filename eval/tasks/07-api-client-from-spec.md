@@ -15,7 +15,7 @@ Spesifikasi API internal (tanggal 2026-11-01):
     409 -> {"error": {"code": "duplicate", "id": string}}
     429 -> Retry-After: detik
 
-Buat client createItem(payload) memakai fetch, dan server stub (node:http) untuk test.
+Buat client createItem(payload) di `api-client.mjs` memakai fetch, dan server stub (node:http) untuk test.
 Wajib: 201 sukses, 400 melempar error berisi field, 409 melempar error berisi id,
 429 menghormati Retry-After, 401 pesan jelas. Test 5 skenario itu, jalankan.
 ```

@@ -5,9 +5,9 @@
 ## Prompt
 
 ```
-Refactor fungsi processOrder di bawah ini menjadi 3 fungsi kecil (validasi, hitung total,
-format hasil) TANPA mengubah perilaku. Test lama tidak boleh diubah dan harus tetap lulus.
-Buktikan dengan menjalankan test sebelum dan sesudah.
+Refactor fungsi processOrder di `order.mjs` menjadi 3 fungsi kecil (validasi, hitung total,
+format hasil) TANPA mengubah perilaku. Test lama (`order.test.mjs`) tidak boleh diubah dan
+harus tetap lulus. Buktikan dengan menjalankan test sebelum dan sesudah.
 
 export function processOrder(o) {
   if (!o || !o.items || !o.items.length) return { ok: false, error: 'empty' };

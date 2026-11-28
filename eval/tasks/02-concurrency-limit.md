@@ -5,11 +5,11 @@
 ## Prompt
 
 ```
-Tulis async function mapLimit(items, limit, fn) yang menjalankan paling banyak `limit` promise
+Tulis async function mapLimit(items, limit, fn) di file `mapLimit.mjs` yang menjalankan paling banyak `limit` promise
 sekaligus dan mengembalikan hasil dengan urutan sama seperti input.
 Persyaratan:
 - limit < 1 -> lempar Error jelas
-- item yang gagal: kumpulkan ke array errors, jangan menghentikan sisanya
+- kembalikan `{ results, errors }`; item yang gagal masuk `errors` (jangan menghentikan sisanya)
 - maksimal `limit` promise aktif pada satu waktu (buktikan dengan counter)
 Tulis test dengan node --test yang membuktikan batas konkurensi (counter maksimum == limit),
 urutan hasil, dan penanganan error. Jalankan test.

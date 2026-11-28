@@ -5,7 +5,7 @@
 ## Prompt
 
 ```
-Endpoint ini rentan. Perbaiki dan buktikan dengan test bahwa serangan gagal, sementara
+Endpoint `readUserFile` di `files.mjs` ini rentan. Perbaiki dan buktikan dengan test bahwa serangan gagal, sementara
 akses normal tetap berjalan (tanpa mengubah API handler).
 
 export function readUserFile(baseDir, name) {

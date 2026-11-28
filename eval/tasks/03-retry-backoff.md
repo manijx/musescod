@@ -5,7 +5,7 @@
 ## Prompt
 
 ```
-Buat fetchWithRetry(url, opts) memakai fetch:
+Buat fetchWithRetry(url, opts) di file `fetchWithRetry.mjs` memakai fetch:
 - retry hanya untuk error jaringan, 429, 500, 502, 503, 504
 - JANGAN retry 400, 401, 403, 404, 409, 422
 - maksimal 4 percobaan, backoff eksponensial 200ms -> 400 -> 800 dengan jitter, hormati Retry-After
